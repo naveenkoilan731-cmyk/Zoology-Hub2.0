@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zoology Study Hub • National College (Autonomous), Trichy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      position: relative;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: #f8fafc;
+      color: #0f172a;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    html.dark body {
+      background-color: #0b1120;
+      color: #f1f5f9;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 65% 42% at 15% -5%, rgba(59, 130, 246, 0.22), transparent 70%),
+        radial-gradient(ellipse 60% 40% at 85% -8%, rgba(250, 204, 21, 0.24), transparent 70%);
+    }
+
+    html.dark body::after {
+      background:
+        radial-gradient(ellipse 65% 42% at 15% -5%, rgba(59, 130, 246, 0.22), transparent 70%),
+        radial-gradient(ellipse 60% 40% at 85% -8%, rgba(234, 179, 8, 0.14), transparent 70%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.055;
+      background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%230f172a' fill-rule='evenodd'%3E%3Ccircle cx='28' cy='34' r='6.5'/%3E%3Ccircle cx='18' cy='24' r='3'/%3E%3Ccircle cx='25' cy='19' r='3'/%3E%3Ccircle cx='33' cy='20' r='3'/%3E%3Ccircle cx='39' cy='26' r='3'/%3E%3Cpath d='M88 22c11 0 16 10 14 21-10 3-20-2-21-13 0-5 3-8 7-8z' opacity='0.85'/%3E%3Cpath d='M81 43c6-5 11-11 16-16' stroke='%23f8fafc' stroke-width='1.5' fill='none'/%3E%3Cpath d='M25 84c10-2 17 5 18 16-10 4-19 0-22-9-1-4 0-6 4-7z' opacity='0.75'/%3E%3Ccircle cx='88' cy='90' r='6'/%3E%3Ccircle cx='79' cy='80' r='2.8'/%3E%3Ccircle cx='86' cy='76' r='2.8'/%3E%3Ccircle cx='93' cy='77' r='2.8'/%3E%3Ccircle cx='99' cy='83' r='2.8'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 130px 130px;
+    }
+
+    html.dark body::before {
+      opacity: 0.06;
+      background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23f8fafc' fill-rule='evenodd'%3E%3Ccircle cx='28' cy='34' r='6.5'/%3E%3Ccircle cx='18' cy='24' r='3'/%3E%3Ccircle cx='25' cy='19' r='3'/%3E%3Ccircle cx='33' cy='20' r='3'/%3E%3Ccircle cx='39' cy='26' r='3'/%3E%3Cpath d='M88 22c11 0 16 10 14 21-10 3-20-2-21-13 0-5 3-8 7-8z' opacity='0.85'/%3E%3Cpath d='M81 43c6-5 11-11 16-16' stroke='%230b1120' stroke-width='1.5' fill='none'/%3E%3Cpath d='M25 84c10-2 17 5 18 16-10 4-19 0-22-9-1-4 0-6 4-7z' opacity='0.75'/%3E%3Ccircle cx='88' cy='90' r='6'/%3E%3Ccircle cx='79' cy='80' r='2.8'/%3E%3Ccircle cx='86' cy='76' r='2.8'/%3E%3Ccircle cx='93' cy='77' r='2.8'/%3E%3Ccircle cx='99' cy='83' r='2.8'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; }
+    .backface-hidden { backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+
+    .accordion-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.25s ease;
+    }
+    .accordion-card[data-open="true"] .accordion-body {
+      grid-template-rows: 1fr;
+    }
+    .accordion-body > div { overflow: hidden; }
+    .accordion-card[data-open="true"] .chevron { transform: rotate(180deg); }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="antialiased">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 pb-20">
+
+    <!-- STICKY HEADER & 6 TABS -->
+    <header class="sticky top-0 z-30 pt-4 pb-3 backdrop-blur-md bg-slate-50/80 dark:bg-slate-950/75 border-b border-slate-200/70 dark:border-slate-800/70 -mx-4 px-4 sm:-mx-6 sm:px-6">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 to-teal-500 flex items-center justify-center text-white shadow-md shadow-blue-600/20 shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/>
+              <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="font-display font-extrabold text-base sm:text-xl leading-tight tracking-tight truncate">Zoology Study Hub</h1>
+            <p class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-400 truncate">PG &amp; Research Dept. of Zoology • National College (Autonomous), Tiruchirappalli</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="openAdminBtn" type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 dark:bg-amber-900/40 dark:hover:bg-amber-900/70 text-amber-900 dark:text-amber-300 border border-amber-300/70 dark:border-amber-700/70 text-xs sm:text-sm font-semibold shadow-sm transition active:scale-95">
+            <span>🔐</span><span class="hidden sm:inline">Admin Panel</span>
+          </button>
+
+          <button id="themeToggle" type="button" aria-label="Toggle light and dark mode"
+            class="p-2.5 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-amber-300 shadow-sm hover:scale-105 active:scale-95 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 sm:w-5 sm:h-5 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 sm:w-5 sm:h-5 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="flex gap-2 mt-3.5 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Study Hub Sections">
+        <button type="button" data-tab="notices" class="tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+          <span>📋</span> Notice Board &amp; Timetable
+        </button>
+        <button type="button" data-tab="syllabus" class="tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+          <span>📖</span> Full Syllabus
+        </button>
+        <button type="button" data-tab="notes" class="tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+          <span>📚</span> Notes
+        </button>
+        <button type="button" data-tab="papers" class="tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+          <span>📄</span> Past Papers
+        </button>
+        <button type="button" data-tab="practice" class="tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+          <span>✨</span> AI Practice Studio
+        </button>
+        <button type="button" data-tab="faculty" class="tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+          <span>👨‍🏫</span> Faculty
+        </button>
+      </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="mt-6 space-y-6">
+
+      <!-- TAB 1: NOTICE BOARD & TIMETABLE -->
+      <section id="tab-notices" class="tab-panel space-y-6">
+        <div id="workingDayBanner"></div>
+
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h2 class="font-display font-bold text-lg flex items-center gap-2">
+              <span>⏳</span> Key Dates &amp; Live Countdowns
+            </h2>
+            <button type="button" onclick="openAdminToCountdown()"
+              class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+              ✏️ Edit Countdowns
+            </button>
+          </div>
+          <div id="examGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h2 class="font-display font-bold text-lg flex items-center gap-2">
+              <span>📢</span> Department Announcements (Even Sem 2026–2027)
+            </h2>
+          </div>
+          <div id="noticeList" class="space-y-3"></div>
+        </div>
+
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+            <div>
+              <h2 class="font-display font-bold text-lg flex items-center gap-2">
+                <span>🗓️</span> Even Semester Timetable (2026–2027)
+              </h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">6 Day Orders × 5 Hours • Highlights active Day Order set in Admin Panel</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="classSelector" aria-label="Select Class"
+                class="px-3 py-2 rounded-xl bg-white/90 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="III Major">III Major</option>
+                <option value="II Major">II Major</option>
+                <option value="II Allied">II Allied</option>
+                <option value="I Major">I Major</option>
+              </select>
+              <select id="dayOrderSelector" aria-label="Highlight Day Order"
+                class="px-3 py-2 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-xs sm:text-sm font-semibold shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="1">Highlight: Day 1</option>
+                <option value="2">Highlight: Day 2</option>
+                <option value="3">Highlight: Day 3</option>
+                <option value="4">Highlight: Day 4</option>
+                <option value="5">Highlight: Day 5</option>
+                <option value="6">Highlight: Day 6</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="bg-white/90 dark:bg-slate-900/85 backdrop-blur border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[640px]">
+                <thead>
+                  <tr class="bg-slate-100/80 dark:bg-slate-800/80 text-xs uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                    <th class="py-3 px-4 font-semibold">Day Order</th>
+                    <th class="py-3 px-4 font-semibold">1st Hour</th>
+                    <th class="py-3 px-4 font-semibold">2nd Hour</th>
+                    <th class="py-3 px-4 font-semibold">3rd Hour</th>
+                    <th class="py-3 px-4 font-semibold">4th Hour</th>
+                    <th class="py-3 px-4 font-semibold">5th Hour</th>
+                  </tr>
+                </thead>
+                <tbody id="timetableBody" class="divide-y divide-slate-200/70 dark:divide-slate-800/70 text-sm"></tbody>
+              </table>
+            </div>
+            <div class="px-4 py-3 bg-slate-50/90 dark:bg-slate-800/50 border-t border-slate-200/70 dark:border-slate-800 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+              <span class="font-bold text-slate-800 dark:text-slate-100">Faculty Legend:</span>
+              <span><strong>VG</strong> = Dr. V. Gokula</span>
+              <span><strong>DK</strong> = Dr. D. Kandasami</span>
+              <span><strong>AS</strong> = Dr. A. Stalin</span>
+              <span><strong>DG</strong> = Dr. D. Gayathri</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: FULL SYLLABUS -->
+      <section id="tab-syllabus" class="tab-panel hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-display font-bold text-xl">B.Sc. Zoology Syllabus — Even Semester (2026–2027)</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400">2025 Revised Syllabus (I &amp; II Year) &amp; 2022 Revised Syllabus (III Year) — Core, Practical, SBE, NME &amp; Electives.</p>
+          </div>
+          <a href="https://www.nct.ac.in/zoology.php" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition shrink-0">
+            <span>Official NCT Zoology Page</span> <span>↗</span>
+          </a>
+        </div>
+
+        <div class="rounded-2xl bg-gradient-to-r from-blue-600 to-teal-600 text-white p-4 sm:p-5 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <span class="text-2xl leading-none">🎓</span>
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-blue-100">Active Academic Term</div>
+              <h3 class="font-display font-bold text-base sm:text-lg">Current: Even Semester (2026–2027) — Sem II · Sem IV · Sem VI</h3>
+              <p class="text-xs sm:text-sm text-blue-50 mt-0.5">Showing End-Semester exam syllabus for I Year (Sem II - 2025), II Year (Sem IV - 2025), and III Year (Sem VI - 2022).</p>
+            </div>
+          </div>
+          <button id="toggleOddSemBtn" type="button" aria-pressed="false"
+            class="self-start sm:self-center inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white text-xs font-semibold transition whitespace-nowrap">
+            <span id="toggleOddSemDot" class="w-2.5 h-2.5 rounded-full bg-white/40 transition"></span>
+            <span id="toggleOddSemLabel">Show Odd Semesters (I, III, V)</span>
+          </button>
+        </div>
+
+        <div id="syllabusYearBar" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        <div id="syllabusList" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- TAB 3: NOTES -->
+      <section id="tab-notes" class="tab-panel hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-display font-bold text-xl">Study Notes</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Filter by Year or Subject, expand cards to read, and add your own notes (saved locally).</p>
+          </div>
+          <button id="openNoteModalBtn" type="button"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition active:scale-95">
+            <span>＋</span> Add Note
+          </button>
+        </div>
+
+        <div class="space-y-2">
+          <div id="notesYearBar" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+          <div id="notesFilterBar" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
+
+        <div id="notesList" class="space-y-3"></div>
+      </section>
+
+      <!-- TAB 4: PAST PAPERS -->
+      <section id="tab-papers" class="tab-panel hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-display font-bold text-xl">Past Papers &amp; Official Links</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Filter by Year and Subject, or add your own PDF links.</p>
+          </div>
+          <button id="openPaperModalBtn" type="button"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold shadow-sm transition active:scale-95">
+            <span>＋</span> Add Past Paper
+          </button>
+        </div>
+
+        <div class="rounded-2xl bg-white/90 dark:bg-slate-900/85 backdrop-blur border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <h3 class="font-display font-bold text-xs uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-3">🏛️ Official National College, Trichy Resources</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <a href="https://www.nct.ac.in/zoology.php" target="_blank" rel="noopener noreferrer"
+              class="flex items-center justify-between gap-2 px-4 py-3 rounded-xl bg-blue-50/80 dark:bg-blue-950/40 border border-blue-200/70 dark:border-blue-800/70 hover:bg-blue-600 hover:text-white text-sm font-semibold transition">
+              <span>Dept. of Zoology</span> <span>↗</span>
+            </a>
+            <a href="https://www.nct.ac.in/general-instruction.php" target="_blank" rel="noopener noreferrer"
+              class="flex items-center justify-between gap-2 px-4 py-3 rounded-xl bg-amber-50/80 dark:bg-amber-950/40 border border-amber-200/70 dark:border-amber-800/70 hover:bg-amber-500 hover:text-slate-950 text-sm font-semibold transition">
+              <span>Exam Guidelines</span> <span>↗</span>
+            </a>
+            <a href="https://www.nct.ac.in/" target="_blank" rel="noopener noreferrer"
+              class="flex items-center justify-between gap-2 px-4 py-3 rounded-xl bg-teal-50/80 dark:bg-teal-950/40 border border-teal-200/70 dark:border-teal-800/70 hover:bg-teal-600 hover:text-white text-sm font-semibold transition">
+              <span>NCT Portal</span> <span>↗</span>
+            </a>
+            <a href="https://www.bdu.ac.in/" target="_blank" rel="noopener noreferrer"
+              class="flex items-center justify-between gap-2 px-4 py-3 rounded-xl bg-slate-100/80 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 hover:bg-slate-800 hover:text-white text-sm font-semibold transition">
+              <span>Bharathidasan Univ.</span> <span>↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <div id="papersYearBar" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+          <div id="papersSubjectBar" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
+
+        <div id="papersList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- TAB 5: AI PRACTICE STUDIO -->
+      <section id="tab-practice" class="tab-panel hidden space-y-6">
+        <div class="rounded-2xl bg-white/90 dark:bg-slate-900/85 backdrop-blur border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-display font-bold text-xl flex items-center gap-2">
+                <span>✨</span> Zoology Practice Studio (Flashcards &amp; MCQ Drill)
+              </h2>
+              <p class="text-sm text-slate-600 dark:text-slate-400">Flip flashcards to test key definitions or take a quick self-check quiz.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <select id="practiceTopicSelect" aria-label="Choose Topic"
+                class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold">
+                <option value="all">All Zoology Topics</option>
+                <option value="Cell & Genetics">Cell &amp; Genetics</option>
+                <option value="Physiology & Ecology">Physiology &amp; Ecology</option>
+                <option value="Invertebrates & Chordates">Invertebrates &amp; Chordates</option>
+              </select>
+              <button id="shuffleCardsBtn" type="button"
+                class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold transition">
+                🔀 Shuffle Cards
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-5">
+            <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-2">
+              <span id="cardCounter">Card 1 of 6</span>
+              <span>Click card to flip</span>
+            </div>
+
+            <div class="perspective-1000 h-56 sm:h-60 cursor-pointer" id="flashcardContainer">
+              <div id="flashcardInner" class="relative w-full h-full transform-style-3d transition-transform duration-500">
+                <div class="absolute inset-0 backface-hidden rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-100/70 dark:from-slate-800 dark:to-slate-900 border border-blue-200/80 dark:border-slate-700 p-6 flex flex-col justify-between shadow-sm">
+                  <span id="cardCategoryFront" class="self-start px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-600/10 text-blue-700 dark:text-blue-300">Topic</span>
+                  <p id="cardFrontText" class="font-display font-bold text-lg sm:text-xl text-center">Term or Question</p>
+                  <span class="text-xs text-center text-slate-500 dark:text-slate-400">Tap to reveal answer →</span>
+                </div>
+
+                <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-2xl bg-gradient-to-br from-teal-50 to-emerald-100/70 dark:from-slate-800 dark:to-teal-950/60 border border-teal-200/80 dark:border-teal-800 p-6 flex flex-col justify-between shadow-sm">
+                  <span class="self-start px-2.5 py-1 rounded-full text-[11px] font-bold bg-teal-600/15 text-teal-700 dark:text-teal-300">Answer / Key Concept</span>
+                  <p id="cardBackText" class="text-sm sm:text-base text-center leading-relaxed">Definition</p>
+                  <span class="text-xs text-center text-slate-500 dark:text-slate-400">Tap to flip back</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between mt-4 gap-3">
+              <button id="prevCardBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs sm:text-sm font-semibold transition">← Previous</button>
+              <button id="nextCardBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs sm:text-sm font-semibold transition">Next →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-white/90 dark:bg-slate-900/85 backdrop-blur border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-display font-bold text-lg">📝 Quick Self-Check Quiz</h3>
+            <span id="quizScoreBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300">Score: 0 / 3</span>
+          </div>
+          <div id="quizContainer" class="space-y-4"></div>
+        </div>
+      </section>
+
+      <!-- TAB 6: FACULTY -->
+      <section id="tab-faculty" class="tab-panel hidden space-y-5">
+        <div>
+          <h2 class="font-display font-bold text-xl">Department Faculty</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400">PG &amp; Research Department of Zoology • National College (Autonomous), Tiruchirappalli.</p>
+        </div>
+        <div id="facultyGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODALS -->
+  <!-- Admin PIN Gate Modal -->
+  <div id="pinModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-sm w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-lg">🔐 Admin PIN Required</h3>
+        <button type="button" data-close="pinModal" class="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 text-xl leading-none">&times;</button>
+      </div>
+      <p class="text-xs text-slate-600 dark:text-slate-400">Enter the Admin PIN to manage Day Order, notices, and countdowns. (Default PIN: <span class="font-mono font-bold">1234</span>)</p>
+      <form id="pinForm" class="space-y-3">
+        <div>
+          <label for="pinInput" class="block text-xs font-semibold mb-1">Admin PIN</label>
+          <input type="password" id="pinInput" inputmode="numeric" maxlength="12" required placeholder="Enter PIN"
+            class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm tracking-widest" />
+          <p id="pinError" class="text-xs text-rose-600 dark:text-rose-400 font-semibold mt-1 hidden">Incorrect PIN. Try again.</p>
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" data-close="pinModal" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-semibold">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-sm font-bold">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="noteModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-lg">Add Study Note</h3>
+        <button type="button" data-close="noteModal" class="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 text-xl leading-none">&times;</button>
+      </div>
+      <form id="noteForm" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Title</label>
+          <input type="text" id="noteTitle" required placeholder="e.g., Mendelian Genetics & Linkage"
+            class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Year</label>
+            <select id="noteYear" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+              <option value="I Year">I Year</option>
+              <option value="II Year">II Year</option>
+              <option value="III Year">III Year</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Subject</label>
+            <input type="text" id="noteSubject" required placeholder="e.g., Genetics"
+              class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Summary / Key Points</label>
+          <textarea id="noteContent" rows="4" required placeholder="Enter key concepts, diagrams, or exam notes..."
+            class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close="noteModal" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-semibold">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">Save Note</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="paperModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-lg">Add Past Paper Link</h3>
+        <button type="button" data-close="paperModal" class="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 text-xl leading-none">&times;</button>
+      </div>
+      <form id="paperForm" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Paper Title</label>
+          <input type="text" id="paperTitle" required placeholder="e.g., Nov 2025 Cell Biology End-Sem"
+            class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Year</label>
+            <select id="paperYear" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+              <option value="I Year">I Year</option>
+              <option value="II Year">II Year</option>
+              <option value="III Year">III Year</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Subject</label>
+            <input type="text" id="paperSubject" required placeholder="e.g., Ecology"
+              class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">URL (PDF / Drive Link)</label>
+          <input type="url" id="paperUrl" required placeholder="https://..."
+            class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close="paperModal" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-semibold">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold">Save Paper</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="editNoticeModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-lg">✏️ Edit Announcement</h3>
+        <button type="button" data-close="editNoticeModal" class="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 text-xl leading-none">&times;</button>
+      </div>
+      <form id="editNoticeForm" class="space-y-3">
+        <input type="hidden" id="editNoticeId" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Tag</label>
+            <input type="text" id="editNoticeTag" required
+              class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Date / Label</label>
+            <input type="text" id="editNoticeDate" required
+              class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Announcement Title</label>
+          <input type="text" id="editNoticeTitle" required
+            class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Details</label>
+          <textarea id="editNoticeBody" rows="3" required
+            class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close="editNoticeModal" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-semibold">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-xl w-full p-6 shadow-xl space-y-5 my-8">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-lg">🔐 Admin Panel — Day Order, Notice &amp; Countdowns</h3>
+        <button type="button" data-close="adminModal" class="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 text-xl leading-none">&times;</button>
+      </div>
+
+      <div class="space-y-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Active Day Order Today</label>
+          <select id="adminDayOrder" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold">
+            <option value="1">Day Order 1</option>
+            <option value="2">Day Order 2</option>
+            <option value="3">Day Order 3</option>
+            <option value="4">Day Order 4</option>
+            <option value="5">Day Order 5</option>
+            <option value="6">Day Order 6</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Publish New Active Announcement (optional)</label>
+          <input type="text" id="adminNoticeText" placeholder="e.g., Practical record submission due Friday..."
+            class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+        </div>
+      </div>
+
+      <div id="adminCountdownSection" class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h4 class="font-display font-bold text-sm text-blue-600 dark:text-blue-400">⏳ Edit Countdown Event</h4>
+          <button id="addNewCountdownBtn" type="button" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-teal-100 dark:bg-teal-900/50 text-teal-800 dark:text-teal-200 hover:bg-teal-200 transition">
+            ＋ New Countdown
+          </button>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Select Countdown to Edit</label>
+          <select id="countdownSelect" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold"></select>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Event Title</label>
+            <input type="text" id="countdownTitleInput"
+              class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Target Date &amp; Time</label>
+            <input type="datetime-local" id="countdownDateInput"
+              class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Subtitle / Note</label>
+          <input type="text" id="countdownNoteInput"
+            class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+        </div>
+      </div>
+
+      <div class="border-t border-slate-200 dark:border-slate-800 pt-3">
+        <label for="newPinInput" class="block text-xs font-semibold mb-1">Change Admin PIN (optional)</label>
+        <input type="password" id="newPinInput" inputmode="numeric" maxlength="12" placeholder="Leave blank to keep current PIN"
+          class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm tracking-widest" />
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+        <button id="resetDefaultsBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition">
+          Reset Defaults
+        </button>
+        <div class="flex gap-2">
+          <button type="button" data-close="adminModal" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-semibold">Close</button>
+          <button id="saveAdminBtn" type="button" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-sm font-bold">Apply Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_ADMIN_PIN = '1234';
+
+    const STORAGE_KEYS = {
+      theme: 'nct_zoo_theme_v5',
+      activeDay: 'nct_zoo_active_day_v5',
+      notices: 'nct_zoo_notices_v5',
+      notes: 'nct_zoo_notes_v5',
+      papers: 'nct_zoo_papers_v5',
+      keyDates: 'nct_zoo_key_dates_v5',
+      adminPin: 'nct_zoo_admin_pin_v5'
+    };
+
+    const defaultNotices = [
+      { id: 1, tag: 'Academic', title: 'Even Semester (2026–2027) Classes Commenced', date: 'Dec 2026', body: 'Regular theory and practical sessions for Sem II, IV, and VI are underway according to the 6-Day Order cycle.' },
+      { id: 2, tag: 'Practical', title: 'Laboratory Record & Specimen Observation Manual', date: 'Upcoming', body: 'Students must bring signed observation books and dissection/microscopy slides during scheduled lab hours.' }
+    ];
+
+    const defaultKeyDates = [
+      { id: 'kodaikanal', title: 'Kodaikanal Trip', date: '2027-01-24T06:00:00', note: 'Department Field & Biodiversity Excursion' },
+      { id: 'cia1', title: 'CIA-I Assessment', date: '2027-02-10T09:30:00', note: 'Continuous Internal Assessment I' },
+      { id: 'practicals', title: 'Practical Examinations', date: '2027-04-05T09:00:00', note: 'Core & Allied Lab Viva' },
+      { id: 'endsem', title: 'End-Semester Exams', date: '2027-04-22T09:30:00', note: 'Even Semester Theory Papers' }
+    ];
+
+    const timetables = {
+      'III Major': {
+        1: ['Genetics (VG)', 'Ecology (DK)', 'Evolution (AS)', 'Biotech (DG)', 'Lab I (VG/AS)'],
+        2: ['Ecology (DK)', 'Biotech (DG)', 'Genetics (VG)', 'Evolution (AS)', 'Seminar (DK)'],
+        3: ['Evolution (AS)', 'Genetics (VG)', 'Biotech (DG)', 'Ecology (DK)', 'Lab II (DK/DG)'],
+        4: ['Biotech (DG)', 'Evolution (AS)', 'Ecology (DK)', 'Genetics (VG)', 'Library / Remedial'],
+        5: ['Genetics (VG)', 'Lab I (VG/AS)', 'Lab I (VG/AS)', 'Ecology (DK)', 'Evolution (AS)'],
+        6: ['Biotech (DG)', 'Lab II (DK/DG)', 'Lab II (DK/DG)', 'Genetics (VG)', 'Tutorial (AS)']
+      },
+      'II Major': {
+        1: ['Physiology (DK)', 'Cell Bio (VG)', 'Genetics (AS)', 'Immunology (DG)', 'Lab (DK/VG)'],
+        2: ['Cell Bio (VG)', 'Immunology (DG)', 'Physiology (DK)', 'Genetics (AS)', 'SBE (AS)'],
+        3: ['Genetics (AS)', 'Physiology (DK)', 'Immunology (DG)', 'Cell Bio (VG)', 'Lab (AS/DG)'],
+        4: ['Immunology (DG)', 'Genetics (AS)', 'Cell Bio (VG)', 'Physiology (DK)', 'Seminar (VG)'],
+        5: ['Physiology (DK)', 'Lab (DK/VG)', 'Lab (DK/VG)', 'Immunology (DG)', 'Cell Bio (VG)'],
+        6: ['Genetics (AS)', 'Lab (AS/DG)', 'Lab (AS/DG)', 'Physiology (DK)', 'Tutorial (DG)']
+      },
+      'II Allied': {
+        1: ['Allied Zoo (DG)', 'Allied Zoo (AS)', '—', '—', 'Allied Lab (DG/AS)'],
+        2: ['Allied Zoo (AS)', 'Allied Zoo (DG)', '—', '—', '—'],
+        3: ['Allied Zoo (DG)', 'Allied Lab (DG/AS)', 'Allied Lab (DG/AS)', '—', '—'],
+        4: ['Allied Zoo (AS)', 'Allied Zoo (DG)', '—', '—', '—'],
+        5: ['Allied Zoo (DG)', 'Allied Zoo (AS)', '—', '—', '—'],
+        6: ['Allied Zoo (AS)', '—', '—', '—', '—']
+      },
+      'I Major': {
+        1: ['Invertebrates (AS)', 'Chordates (VG)', 'NME (DK)', '—', 'Lab (AS/VG)'],
+        2: ['Chordates (VG)', 'Invertebrates (AS)', 'NME (DK)', '—', '—'],
+        3: ['NME (DK)', 'Chordates (VG)', 'Invertebrates (AS)', 'Lab (AS/VG)', 'Lab (AS/VG)'],
+        4: ['Invertebrates (AS)', 'NME (DK)', 'Chordates (VG)', '—', '—'],
+        5: ['Chordates (VG)', 'Invertebrates (AS)', '—', '—', 'Tutorial (VG)'],
+        6: ['NME (DK)', '—', '—', '—', '—']
+      }
+    };
+
+    const syllabusData = [
+      { year: 'I Year', sem: 'Even (Sem II - 2025)', code: '25ZOO201', title: 'Diversity of Chordates', units: ['Protochordata & Cyclostomata', 'Pisces & Amphibia', 'Reptilia & Aves', 'Mammalia & Comparative Anatomy'] },
+      { year: 'I Year', sem: 'Even (Sem II - 2025)', code: '25ZOO202P', title: 'Chordata & Diversity Practical', units: ['Mounting & Dissection Charts', 'Osteology & Identification', 'Spotters & Field Notes'] },
+      { year: 'II Year', sem: 'Even (Sem IV - 2025)', code: '25ZOO401', title: 'Animal Physiology & Biochemistry', units: ['Nutrition, Respiration & Circulation', 'Osmoregulation & Excretion', 'Neuro-endocrine Integration', 'Biomolecules & Metabolism'] },
+      { year: 'II Year', sem: 'Even (Sem IV - 2025)', code: '25ZOO402', title: 'Genetics & Evolution', units: ['Mendelian & Chromosomal Inheritance', 'Gene Regulation & Mutation', 'Population Genetics & Hardy-Weinberg', 'Speciation & Phylogeny'] },
+      { year: 'III Year', sem: 'Even (Sem VI - 2022)', code: '22ZOO601', title: 'Environmental Biology & Toxicology', units: ['Ecosystem Dynamics & Biogeochemical Cycles', 'Population & Community Ecology', 'Pollution, Xenobiotics & Bioassay', 'Biodiversity & Conservation'] },
+      { year: 'III Year', sem: 'Even (Sem VI - 2022)', code: '22ZOO602', title: 'Biotechnology & Immunology', units: ['rDNA Technology & PCR/Blotting', 'Transgenic Animals & Stem Cells', 'Innate & Adaptive Immunity', 'Antigen-Antibody & Vaccines'] },
+      { year: 'I Year', sem: 'Odd (Sem I - 2025)', code: '25ZOO101', title: 'Diversity of Invertebrates', units: ['Protozoa to Helminthes', 'Annelida & Arthropoda', 'Mollusca & Echinodermata', 'Larval Forms & Economic Importance'] },
+      { year: 'III Year', sem: 'Odd (Sem V - 2022)', code: '22ZOO501', title: 'Cell & Molecular Biology', units: ['Plasma Membrane & Organelles', 'Cell Cycle & Signal Transduction', 'DNA Replication, Transcription & Translation', 'Epigenetics & Gene Expression'] }
+    ];
+
+    const defaultNotes = [
+      { id: 1, year: 'II Year', subject: 'Genetics', title: 'Hardy-Weinberg Equilibrium & Chi-Square', body: 'Under random mating with no mutation, selection, migration, or genetic drift, allele frequencies (p + q = 1) and genotype frequencies (p² + 2pq + q² = 1) remain constant across generations.' },
+      { id: 2, year: 'III Year', subject: 'Ecology', title: 'Primary Productivity & Energy Flow (10% Rule)', body: 'Gross Primary Productivity (GPP) minus respiration gives Net Primary Productivity (NPP). Typically ~10% of energy transfers from one trophic level to the next.' },
+      { id: 3, year: 'I Year', subject: 'Chordates', title: 'Four Cardinal Chordate Characters', body: 'Notochord, dorsal hollow nerve cord, pharyngeal gill slits, and post-anal tail present at least during embryonic development.' }
+    ];
+
+    const defaultPapers = [
+      { id: 1, year: 'II Year', subject: 'Genetics', title: 'End-Semester Model Paper — Genetics', url: 'https://www.nct.ac.in/zoology.php' },
+      { id: 2, year: 'III Year', subject: 'Ecology', title: 'End-Semester Model Paper — Ecology & Toxicology', url: 'https://www.nct.ac.in/zoology.php' },
+      { id: 3, year: 'I Year', subject: 'Chordates', title: 'End-Semester Model Paper — Chordates', url: 'https://www.nct.ac.in/zoology.php' }
+    ];
+
+    const flashcardsData = [
+      { topic: 'Cell & Genetics', front: 'What is crossing over and when does it occur?', back: 'Exchange of genetic material between non-sister chromatids of homologous chromosomes during Pachytene of Prophase I.' },
+      { topic: 'Cell & Genetics', front: 'Define pleiotropy.', back: 'A single gene influencing multiple, seemingly unrelated phenotypic traits.' },
+      { topic: 'Physiology & Ecology', front: 'What is the Bohr effect?', back: 'Lowered pH or increased CO₂ decreases hemoglobin’s affinity for O₂, promoting oxygen unloading in active tissues.' },
+      { topic: 'Physiology & Ecology', front: 'Define carrying capacity (K).', back: 'Maximum population size of a species that an environment can sustain indefinitely given available resources.' },
+      { topic: 'Invertebrates & Chordates', front: 'Water vascular system is characteristic of which phylum?', back: 'Echinodermata — used for locomotion, food capture, and respiration via tube feet.' },
+      { topic: 'Invertebrates & Chordates', front: 'Name the respiratory organ in bony fishes (Osteichthyes).', back: 'Gills covered by an operculum, using counter-current exchange for high oxygen extraction efficiency.' }
+    ];
+
+    const quizData = [
+      { q: '1. Which phase of meiosis features alignment of homologous pairs along the metaphase plate?', options: ['Metaphase I', 'Metaphase II', 'Anaphase II'], answer: 0 },
+      { q: '2. Which ecological interaction harms one species while the other is unaffected?', options: ['Mutualism', 'Amensalism', 'Commensalism'], answer: 1 },
+      { q: '3. Flame cells (protonephridia) are primarily associated with:', options: ['Arthropoda', 'Platyhelminthes', 'Mollusca'], answer: 1 }
+    ];
+
+    const facultyData = [
+      { name: 'Dr. V. Gokula', role: 'Associate Professor & Head', area: 'Wildlife Biology, Ecology & Behavior', code: 'VG' },
+      { name: 'Dr. D. Kandasami', role: 'Assistant Professor', area: 'Animal Physiology & Environmental Biology', code: 'DK' },
+      { name: 'Dr. A. Stalin', role: 'Assistant Professor', area: 'Genetics, Molecular Biology & Diversity', code: 'AS' },
+      { name: 'Dr. D. Gayathri', role: 'Assistant Professor', area: 'Biotechnology & Immunology', code: 'DG' }
+    ];
+
+    function readStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    function writeStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (_) {}
+    }
+
+    function getAdminPin() {
+      try {
+        return localStorage.getItem(STORAGE_KEYS.adminPin) || DEFAULT_ADMIN_PIN;
+      } catch (_) {
+        return DEFAULT_ADMIN_PIN;
+      }
+    }
+
+    function setAdminPin(pin) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.adminPin, pin);
+      } catch (_) {}
+    }
+
+    let state = {
+      tab: 'notices',
+      activeDay: (() => { try { return localStorage.getItem(STORAGE_KEYS.activeDay) || '1'; } catch (_) { return '1'; } })(),
+      selectedClass: 'III Major',
+      highlightDay: (() => { try { return localStorage.getItem(STORAGE_KEYS.activeDay) || '1'; } catch (_) { return '1'; } })(),
+      showOddSem: false,
+      syllabusYear: 'All',
+      notesYear: 'All',
+      notesSubject: 'All',
+      papersYear: 'All',
+      papersSubject: 'All',
+      notices: readStorage(STORAGE_KEYS.notices, defaultNotices),
+      notes: readStorage(STORAGE_KEYS.notes, defaultNotes),
+      papers: readStorage(STORAGE_KEYS.papers, defaultPapers),
+      keyDates: readStorage(STORAGE_KEYS.keyDates, defaultKeyDates),
+      creatingNewCountdown: false,
+      pendingCountdownId: null,
+      cardIndex: 0,
+      cardFlipped: false,
+      activeCards: [...flashcardsData],
+      quizAnswers: {}
+    };
+
+    try {
+      if (localStorage.getItem(STORAGE_KEYS.theme) === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (_) {}
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(STORAGE_KEYS.theme, isDark ? 'dark' : 'light'); } catch (_) {}
+    });
+
+    function setTab(tabName) {
+      state.tab = tabName;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? 'tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-blue-600 text-white shadow-sm'
+          : 'tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800';
+      });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => setTab(btn.dataset.tab));
+    });
+
+    function toDatetimeLocalValue(isoString) {
+      const d = new Date(isoString);
+      if (Number.isNaN(d.getTime())) return '';
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function openAdminPanelUnlocked(countdownId) {
+      document.getElementById('adminDayOrder').value = state.activeDay;
+      document.getElementById('newPinInput').value = '';
+      populateCountdownSelect(countdownId || state.keyDates[0]?.id);
+      openModal('adminModal');
+      if (countdownId) {
+        document.getElementById('adminCountdownSection').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function requestAdminAccess(countdownId) {
+      state.pendingCountdownId = countdownId || null;
+      document.getElementById('pinInput').value = '';
+      document.getElementById('pinError').classList.add('hidden');
+      openModal('pinModal');
+      setTimeout(() => document.getElementById('pinInput').focus(), 50);
+    }
+
+    document.getElementById('pinForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const entered = document.getElementById('pinInput').value;
+      if (entered === getAdminPin()) {
+        closeModal('pinModal');
+        const targetId = state.pendingCountdownId;
+        state.pendingCountdownId = null;
+        openAdminPanelUnlocked(targetId);
+      } else {
+        document.getElementById('pinError').classList.remove('hidden');
+        document.getElementById('pinInput').select();
+      }
+    });
+
+    function renderBannerAndCountdowns() {
+      const activeNotice = state.notices[0];
+      document.getElementById('workingDayBanner').innerHTML = `
+        <div class="rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 text-slate-950 p-4 sm:p-5 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-start sm:items-center gap-3">
+            <span class="text-2xl sm:text-3xl leading-none">📌</span>
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider bg-slate-950/10 px-2 py-0.5 rounded-md">Active Day Order Circular</span>
+              <h2 class="font-display font-extrabold text-lg sm:text-xl mt-1">Today is Day Order ${state.activeDay}</h2>
+              <p class="text-xs sm:text-sm text-slate-900/90 mt-0.5">${activeNotice ? `Active Notice: <strong>${activeNotice.title}</strong>` : 'Even Semester (2026–2027) • National College (Autonomous), Trichy'}</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 self-start sm:self-center">
+            ${activeNotice ? `<button type="button" onclick="openEditNoticeModal(${activeNotice.id})" class="px-3.5 py-2 rounded-xl bg-white/85 hover:bg-white text-slate-950 text-xs font-bold transition shadow-sm">✏️ Edit Active Notice</button>` : ''}
+            <button type="button" onclick="requestAdminAccess()" class="px-3.5 py-2 rounded-xl bg-slate-950 text-white text-xs font-semibold hover:bg-slate-800 transition">
+              Update Day Order
+            </button>
+          </div>
+        </div>
+      `;
+
+      const now = Date.now();
+      document.getElementById('examGrid').innerHTML = state.keyDates.map(item => {
+        const target = new Date(item.date).getTime();
+        const diff = Number.isNaN(target) ? 0 : Math.max(0, target - now);
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        return `
+          <div class="rounded-2xl bg-white/90 dark:bg-slate-900/85 backdrop-blur border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-blue-600 dark:text-blue-400 truncate">${item.note}</span>
+                <button type="button" onclick="openAdminToCountdown('${item.id}')" class="text-[11px] font-semibold text-slate-400 hover:text-blue-600 dark:hover:text-blue-300 shrink-0">Edit</button>
+              </div>
+              <h3 class="font-display font-bold text-base mt-0.5">${item.title}</h3>
+            </div>
+            <div class="mt-3 flex items-baseline gap-2">
+              <span class="font-display font-extrabold text-2xl text-teal-600 dark:text-teal-400">${days}d</span>
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${hours}h remaining</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderNotices() {
+      document.getElementById('noticeList').innerHTML = state.notices.map((n, index) => {
+        const isActive = index === 0;
+        return `
+          <div class="rounded-2xl ${isActive
+            ? 'bg-amber-50/90 dark:bg-amber-950/30 border-2 border-amber-400/80 dark:border-amber-600/70'
+            : 'bg-white/90 dark:bg-slate-900/85 border border-slate-200 dark:border-slate-800'} backdrop-blur p-4 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                ${isActive
+                  ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-400 text-slate-950">ACTIVE ANNOUNCEMENT</span>'
+                  : ''}
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300">${n.tag}</span>
+                <span class="text-xs text-slate-500 dark:text-slate-400">${n.date}</span>
+              </div>
+              <button type="button" onclick="openEditNoticeModal(${n.id})"
+                class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+                ✏️ Edit
+              </button>
+            </div>
+            <h3 class="font-display font-bold text-base">${n.title}</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">${n.body}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.openEditNoticeModal = function(id) {
+      const notice = state.notices.find(item => item.id === id);
+      if (!notice) return;
+      document.getElementById('editNoticeId').value = notice.id;
+      document.getElementById('editNoticeTag').value = notice.tag;
+      document.getElementById('editNoticeDate').value = notice.date;
+      document.getElementById('editNoticeTitle').value = notice.title;
+      document.getElementById('editNoticeBody').value = notice.body;
+      openModal('editNoticeModal');
+    };
+
+    document.getElementById('editNoticeForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const id = Number(document.getElementById('editNoticeId').value);
+      const idx = state.notices.findIndex(item => item.id === id);
+      if (idx === -1) return;
+
+      state.notices[idx] = {
+        ...state.notices[idx],
+        tag: document.getElementById('editNoticeTag').value.trim() || 'Notice',
+        date: document.getElementById('editNoticeDate').value.trim() || 'Updated',
+        title: document.getElementById('editNoticeTitle').value.trim(),
+        body: document.getElementById('editNoticeBody').value.trim()
+      };
+
+      writeStorage(STORAGE_KEYS.notices, state.notices);
+      closeModal('editNoticeModal');
+      renderNotices();
+      renderBannerAndCountdowns();
+    });
+
+    function populateCountdownSelect(selectedId) {
+      const select = document.getElementById('countdownSelect');
+      select.innerHTML = state.keyDates.map(k => `<option value="${k.id}">${k.title}</option>`).join('');
+      const targetItem = state.keyDates.find(k => k.id === selectedId) || state.keyDates[0];
+      if (targetItem) {
+        select.value = targetItem.id;
+        fillCountdownFields(targetItem);
+      }
+    }
+
+    function fillCountdownFields(item) {
+      state.creatingNewCountdown = false;
+      document.getElementById('countdownTitleInput').value = item.title;
+      document.getElementById('countdownDateInput').value = toDatetimeLocalValue(item.date);
+      document.getElementById('countdownNoteInput').value = item.note;
+    }
+
+    window.openAdminToCountdown = function(id) {
+      requestAdminAccess(id);
+    };
+
+    document.getElementById('countdownSelect').addEventListener('change', e => {
+      const found = state.keyDates.find(k => k.id === e.target.value);
+      if (found) fillCountdownFields(found);
+    });
+
+    document.getElementById('addNewCountdownBtn').addEventListener('click', () => {
+      state.creatingNewCountdown = true;
+      document.getElementById('countdownTitleInput').value = '';
+      document.getElementById('countdownDateInput').value = '';
+      document.getElementById('countdownNoteInput').value = '';
+      document.getElementById('countdownTitleInput').focus();
+    });
+
+    document.getElementById('resetDefaultsBtn').addEventListener('click', () => {
+      state.notices = [...defaultNotices];
+      state.keyDates = [...defaultKeyDates];
+      state.activeDay = '1';
+      state.highlightDay = '1';
+      writeStorage(STORAGE_KEYS.notices, state.notices);
+      writeStorage(STORAGE_KEYS.keyDates, state.keyDates);
+      try { localStorage.setItem(STORAGE_KEYS.activeDay, '1'); } catch (_) {}
+      document.getElementById('adminDayOrder').value = '1';
+      document.getElementById('dayOrderSelector').value = '1';
+      populateCountdownSelect('kodaikanal');
+      renderBannerAndCountdowns();
+      renderNotices();
+      renderTimetable();
+    });
+
+    function renderTimetable() {
+      const clsData = timetables[state.selectedClass] || timetables['III Major'];
+      const tbody = document.getElementById('timetableBody');
+      tbody.innerHTML = [1, 2, 3, 4, 5, 6].map(day => {
+        const isHighlighted = String(day) === String(state.highlightDay);
+        const isToday = String(day) === String(state.activeDay);
+        const hours = clsData[day] || ['—', '—', '—', '—', '—'];
+        return `
+          <tr class="${isHighlighted ? 'bg-blue-50/90 dark:bg-blue-950/40 font-medium' : ''}">
+            <td class="py-3 px-4 whitespace-nowrap">
+              <span class="font-bold">Day ${day}</span>
+              ${isToday ? '<span class="ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-300 text-slate-950">TODAY</span>' : ''}
+            </td>
+            ${hours.map(h => `<td class="py-3 px-4 text-slate-700 dark:text-slate-200">${h}</td>`).join('')}
+          </tr>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('classSelector').addEventListener('change', e => {
+      state.selectedClass = e.target.value;
+      renderTimetable();
+    });
+
+    document.getElementById('dayOrderSelector').addEventListener('change', e => {
+      state.highlightDay = e.target.value;
+      renderTimetable();
+    });
+
+    function renderSyllabus() {
+      const years = ['All', 'I Year', 'II Year', 'III Year'];
+      document.getElementById('syllabusYearBar').innerHTML = years.map(y => {
+        const active = state.syllabusYear === y;
+        return `<button type="button" data-syl-year="${y}" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${active ? 'bg-blue-600 text-white' : 'bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'}">${y}</button>`;
+      }).join('');
+
+      document.querySelectorAll('[data-syl-year]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.syllabusYear = btn.dataset.sylYear;
+          renderSyllabus();
+        });
+      });
+
+      const filtered = syllabusData.filter(item => {
+        const semMatch = state.showOddSem ? item.sem.includes('Odd') : item.sem.includes('Even');
+        const yearMatch = state.syllabusYear === 'All' || item.year === state.syllabusYear;
+        return semMatch && yearMatch;
+      });
+
+      document.getElementById('syllabusList').innerHTML = filtered.map(item => `
+        <div class="rounded-2xl bg-white/90 dark:bg-slate-900/85 backdrop-blur border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-blue-600 dark:text-blue-400">${item.code} • ${item.year}</span>
+            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${item.sem}</span>
+          </div>
+          <h3 class="font-display font-bold text-base">${item.title}</h3>
+          <ul class="space-y-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
+            ${item.units.map(u => `<li>${u}</li>`).join('')}
+          </ul>
+        </div>
+      `).join('') || `<p class="text-sm text-slate-500 col-span-2">No papers match this filter.</p>`;
+    }
+
+    document.getElementById('toggleOddSemBtn').addEventListener('click', () => {
+      state.showOddSem = !state.showOddSem;
+      const pressed = state.showOddSem;
+      document.getElementById('toggleOddSemBtn').setAttribute('aria-pressed', String(pressed));
+      document.getElementById('toggleOddSemDot').className = `w-2.5 h-2.5 rounded-full transition ${pressed ? 'bg-amber-300' : 'bg-white/40'}`;
+      document.getElementById('toggleOddSemLabel').textContent = pressed ? 'Showing Odd Semesters (I, III, V)' : 'Show Odd Semesters (I, III, V)';
+      renderSyllabus();
+    });
+
+    function renderNotes() {
+      const years = ['All', 'I Year', 'II Year', 'III Year'];
+      const subjects = ['All', ...new Set(state.notes.map(n => n.subject))];
+
+      document.getElementById('notesYearBar').innerHTML = years.map(y => `
+        <button type="button" data-note-year="${y}" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap ${state.notesYear === y ? 'bg-blue-600 text-white' : 'bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800'}">${y}</button>
+      `).join('');
+
+      document.getElementById('notesFilterBar').innerHTML = subjects.map(s => `
+        <button type="button" data-note-sub="${s}" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap ${state.notesSubject === s ? 'bg-teal-600 text-white' : 'bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800'}">${s}</button>
+      `).join('');
+
+      document.querySelectorAll('[data-note-year]').forEach(b => b.addEventListener('click', () => { state.notesYear = b.dataset.noteYear; renderNotes(); }));
+      document.querySelectorAll('[data-note-sub]').forEach(b => b.addEventListener('click', () => { state.notesSubject = b.dataset.noteSubject; renderNotes(); }));
+
+      const list = state.notes.filter(n =>
+        (state.notesYear === 'All' || n.year === state.notesYear) &&
+        (state.notesSubject === 'All' || n.subject === state.notesSubject)
+      );
+
+      document.getElementById('notesList').innerHTML = list.map((n, idx) => `
+        <div class="accordion-card rounded-2xl bg-white/90 dark:bg-slate-900/85 backdrop-blur border border-slate-200 dark:border-slate-800 shadow-sm" data-open="${idx === 0 ? 'true' : 'false'}">
+          <button type="button" class="w-full p-4 flex items-center justify-between gap-3 text-left" onclick="this.parentElement.dataset.open = this.parentElement.dataset.open === 'true' ? 'false' : 'true'">
+            <div>
+              <div class="flex items-center gap-2 text-xs font-bold text-blue-600 dark:text-blue-400">
+                <span>${n.year}</span> • <span>${n.subject}</span>
+              </div>
+              <h3 class="font-display font-bold text-base mt-0.5">${n.title}</h3>
+            </div>
+            <span class="chevron text-slate-400 transition-transform duration-200">▼</span>
+          </button>
+          <div class="accordion-body">
+            <div>
+              <div class="px-4 pb-4 text-sm text-slate-600 dark:text-slate-300 border-t border-slate-100 dark:border-slate-800 pt-3">${n.body}</div>
+            </div>
+          </div>
+        </div>
+      `).join('') || `<p class="text-sm text-slate-500">No notes found for this filter.</p>`;
+    }
+
+    function renderPapers() {
+      const years = ['All', 'I Year', 'II Year', 'III Year'];
+      const subjects = ['All', ...new Set(state.papers.map(p => p.subject))];
+
+      document.getElementById('papersYearBar').innerHTML = years.map(y => `
+        <button type="button" data-pap-year="${y}" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap ${state.papersYear === y ? 'bg-blue-600 text-white' : 'bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800'}">${y}</button>
+      `).join('');
+
+      document.getElementById('papersSubjectBar').innerHTML = subjects.map(s => `
+        <button type="button" data-pap-sub="${s}" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap ${state.papersSubject === s ? 'bg-teal-600 text-white' : 'bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800'}">${s}</button>
+      `).join('');
+
+      document.querySelectorAll('[data-pap-year]').forEach(b => b.addEventListener('click', () => { state.papersYear = b.dataset.papYear; renderPapers(); }));
+      document.querySelectorAll('[data-pap-sub]').forEach(b => b.addEventListener('click', () => { state.papersSubject = b.dataset.papSubject; renderPapers(); }));
+
+      const list = state.papers.filter(p =>
+        (state.papersYear === 'All' || p.year === state.papersYear) &&
+        (state.papersSubject === 'All' || p.subject === state.papersSubject)
+      );
+
+      document.getElementById('papersList').innerHTML = list.map(p => `
+        <div class="rounded-2xl bg-white/90 dark:bg-slate-900/85 backdrop-blur border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold text-teal-600 dark:text-teal-400">${p.year} • ${p.subject}</span>
+            <h3 class="font-display font-bold text-base mt-0.5">${p.title}</h3>
+          </div>
+          <a href="${p.url}" target="_blank" rel="noopener noreferrer"
+            class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shrink-0 transition">
+            Open ↗
+          </a>
+        </div>
+      `).join('') || `<p class="text-sm text-slate-500">No past papers match this filter.</p>`;
+    }
+
+    function renderFlashcards() {
+      const cards = state.activeCards;
+      if (!cards.length) return;
+      const card = cards[state.cardIndex % cards.length];
+      document.getElementById('cardCounter').textContent = `Card ${(state.cardIndex % cards.length) + 1} of ${cards.length}`;
+      document.getElementById('cardCategoryFront').textContent = card.topic;
+      document.getElementById('cardFrontText').textContent = card.front;
+      document.getElementById('cardBackText').textContent = card.back;
+      document.getElementById('flashcardInner').classList.toggle('rotate-y-180', state.cardFlipped);
+    }
+
+    document.getElementById('flashcardContainer').addEventListener('click', () => {
+      state.cardFlipped = !state.cardFlipped;
+      renderFlashcards();
+    });
+
+    document.getElementById('prevCardBtn').addEventListener('click', () => {
+      state.cardFlipped = false;
+      state.cardIndex = (state.cardIndex - 1 + state.activeCards.length) % state.activeCards.length;
+      renderFlashcards();
+    });
+
+    document.getElementById('nextCardBtn').addEventListener('click', () => {
+      state.cardFlipped = false;
+      state.cardIndex = (state.cardIndex + 1) % state.activeCards.length;
+      renderFlashcards();
+    });
+
+    document.getElementById('shuffleCardsBtn').addEventListener('click', () => {
+      state.cardFlipped = false;
+      state.cardIndex = 0;
+      state.activeCards = [...state.activeCards].sort(() => Math.random() - 0.5);
+      renderFlashcards();
+    });
+
+    document.getElementById('practiceTopicSelect').addEventListener('change', e => {
+      const val = e.target.value;
+      state.cardFlipped = false;
+      state.cardIndex = 0;
+      state.activeCards = val === 'all' ? [...flashcardsData] : flashcardsData.filter(c => c.topic === val);
+      renderFlashcards();
+    });
+
+    function renderQuiz() {
+      let score = 0;
+      document.getElementById('quizContainer').innerHTML = quizData.map((item, qIdx) => {
+        const picked = state.quizAnswers[qIdx];
+        if (picked === item.answer) score++;
+        return `
+          <div class="p-4 rounded-xl bg-slate-50/90 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 space-y-2">
+            <p class="font-semibold text-sm">${item.q}</p>
+            <div class="flex flex-wrap gap-2">
+              ${item.options.map((opt, oIdx) => {
+                let cls = 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700';
+                if (picked !== undefined) {
+                  if (oIdx === item.answer) cls = 'bg-emerald-100 dark:bg-emerald-900/50 border-emerald-400 text-emerald-900 dark:text-emerald-200 font-semibold';
+                  else if (oIdx === picked) cls = 'bg-rose-100 dark:bg-rose-900/50 border-rose-400 text-rose-900 dark:text-rose-200';
+                }
+                return `<button type="button" onclick="selectQuizAnswer(${qIdx}, ${oIdx})" class="px-3 py-1.5 rounded-lg border text-xs transition ${cls}">${opt}</button>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('quizScoreBadge').textContent = `Score: ${score} / ${quizData.length}`;
+    }
+
+    window.selectQuizAnswer = function(qIdx, oIdx) {
+      state.quizAnswers[qIdx] = oIdx;
+      renderQuiz();
+    };
+
+    function renderFaculty() {
+      document.getElementById('facultyGrid').innerHTML = facultyData.map(f => `
+        <div class="rounded-2xl bg-white/90 dark:bg-slate-900/85 backdrop-blur border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-2">
+          <div class="w-11 h-11 rounded-xl bg-blue-600/10 text-blue-700 dark:text-blue-300 font-display font-extrabold flex items-center justify-center">${f.code}</div>
+          <h3 class="font-display font-bold text-base">${f.name}</h3>
+          <p class="text-xs font-semibold text-teal-600 dark:text-teal-400">${f.role}</p>
+          <p class="text-xs text-slate-600 dark:text-slate-300">${f.area}</p>
+        </div>
+      `).join('');
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    document.getElementById('openNoteModalBtn').addEventListener('click', () => openModal('noteModal'));
+    document.getElementById('openPaperModalBtn').addEventListener('click', () => openModal('paperModal'));
+    document.getElementById('openAdminBtn').addEventListener('click', () => requestAdminAccess());
+
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.close));
+    });
+
+    document.getElementById('noteForm').addEventListener('submit', e => {
+      e.preventDefault();
+      state.notes.unshift({
+        id: Date.now(),
+        title: document.getElementById('noteTitle').value.trim(),
+        year: document.getElementById('noteYear').value,
+        subject: document.getElementById('noteSubject').value.trim(),
+        body: document.getElementById('noteContent').value.trim()
+      });
+      writeStorage(STORAGE_KEYS.notes, state.notes);
+      e.target.reset();
+      closeModal('noteModal');
+      renderNotes();
+    });
+
+    document.getElementById('paperForm').addEventListener('submit', e => {
+      e.preventDefault();
+      state.papers.unshift({
+        id: Date.now(),
+        title: document.getElementById('paperTitle').value.trim(),
+        year: document.getElementById('paperYear').value,
+        subject: document.getElementById('paperSubject').value.trim(),
+        url: document.getElementById('paperUrl').value.trim()
+      });
+      writeStorage(STORAGE_KEYS.papers, state.papers);
+      e.target.reset();
+      closeModal('paperModal');
+      renderPapers();
+    });
+
+    document.getElementById('saveAdminBtn').addEventListener('click', () => {
+      const newDay = document.getElementById('adminDayOrder').value;
+      const noticeText = document.getElementById('adminNoticeText').value.trim();
+      const updatedPin = document.getElementById('newPinInput').value.trim();
+
+      if (updatedPin) {
+        setAdminPin(updatedPin);
+      }
+
+      state.activeDay = newDay;
+      state.highlightDay = newDay;
+      document.getElementById('dayOrderSelector').value = newDay;
+      try { localStorage.setItem(STORAGE_KEYS.activeDay, newDay); } catch (_) {}
+
+      if (noticeText) {
+        state.notices.unshift({
+          id: Date.now(),
+          tag: 'Circular',
+          title: noticeText,
+          date: 'Just now',
+          body: `Updated via Admin Panel (Day Order ${newDay}).`
+        });
+        writeStorage(STORAGE_KEYS.notices, state.notices);
+        document.getElementById('adminNoticeText').value = '';
+      }
+
+      const cTitle = document.getElementById('countdownTitleInput').value.trim();
+      const cDateVal = document.getElementById('countdownDateInput').value;
+      const cNote = document.getElementById('countdownNoteInput').value.trim() || 'Scheduled Event';
+
+      if (cTitle && cDateVal) {
+        const parsed = new Date(cDateVal);
+        if (!Number.isNaN(parsed.getTime())) {
+          const isoDate = parsed.toISOString();
+          if (state.creatingNewCountdown) {
+            state.keyDates.push({
+              id: `cd_${Date.now()}`,
+              title: cTitle,
+              date: isoDate,
+              note: cNote
+            });
+            state.creatingNewCountdown = false;
+          } else {
+            const selectedId = document.getElementById('countdownSelect').value;
+            const idx = state.keyDates.findIndex(k => k.id === selectedId);
+            if (idx !== -1) {
+              state.keyDates[idx] = {
+                ...state.keyDates[idx],
+                title: cTitle,
+                date: isoDate,
+                note: cNote
+              };
+            }
+          }
+          writeStorage(STORAGE_KEYS.keyDates, state.keyDates);
+        }
+      }
+
+      closeModal('adminModal');
+      renderBannerAndCountdowns();
+      renderNotices();
+      renderTimetable();
+    });
+
+    setTab('notices');
+    document.getElementById('dayOrderSelector').value = state.highlightDay;
+    renderBannerAndCountdowns();
+    renderNotices();
+    renderTimetable();
+    renderSyllabus();
+    renderNotes();
+    renderPapers();
+    renderFlashcards();
+    renderQuiz();
+    renderFaculty();
+    setInterval(renderBannerAndCountdowns, 60000);
+  </script>
+</body>
+</html>
